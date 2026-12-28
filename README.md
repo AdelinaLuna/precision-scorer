@@ -4,6 +4,10 @@ Desktop app to score precision shooting targets from a photo or a webcam, using 
 
 `main` holds no application code. It holds this overview and the shared agent setup. The app was tried three times, independently, on three branches. Each branch is named after the AI model used for it and has its own README.
 
+## Knowledge base
+
+Decisions, domain facts and research are indexed in [docs/INDEX.md](docs/INDEX.md). New work happens on the [`dev`](../../tree/dev) branch.
+
 ## The three experiments
 
 | | [`claude-opus-45`](../../tree/claude-opus-45) | [`gemini-3-pro`](../../tree/gemini-3-pro) | [`claude-sonnet-45`](../../tree/claude-sonnet-45) |

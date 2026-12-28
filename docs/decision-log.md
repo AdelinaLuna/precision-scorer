@@ -1,0 +1,39 @@
+# Decision log
+
+What was decided and why, for later arguing. Scope is tracked in [issue #1](https://github.com/AdelinaLuna/precision-scorer/issues/1), test material in [issue #2](https://github.com/AdelinaLuna/precision-scorer/issues/2). Terms are in [GLOSSARY.md](../GLOSSARY.md). All entries are from 2026-12-28.
+
+## Product
+
+| Decision | Why |
+|---|---|
+| The trial runs beside manual scoring, with no other software integration | To see whether it is a useful add-on for keeping score |
+| v1 covers competition mode only: clean target, one shot at a time | Old and overlapping holes are the hardest cases; a clean target also allows calibration |
+| Scores are per shot, not per hole | Two shots can share a hole |
+| A series is one card; the operator ends it, no fixed shot count | Shot counts at the range are not yet known |
+| Scores are preliminary; the card is official | The picture cannot support an official score |
+| Operator may add, move or delete shots, with a mandatory comment | Corrections must be explainable later |
+| Whole ring values, no decimals (working assumption) | Decimals read from a TV picture would suggest false precision |
+| Every assigned score has a confidence score | The operator needs to see which scores to check |
+| New shots are recorded without waiting for confirmation | Confirming each one adds work beside manual scoring |
+| Each series is saved: pictures, scores, corrections, comments, manual total | Needed to measure the trial; becomes test material |
+| Asking the operator about 1 shot in 8 is acceptable (starting target) | To be agreed with the range |
+| A photo in v1 only checks a finished series against the app total | Merged holes make scoring from one photo a later step |
+| Trial succeeds if, over 10+ series, 95% of per-shot values match manual scoring before correction | A measurable bar |
+
+## Engineering
+
+| Decision | Why |
+|---|---|
+| Webcam on the TV first | [ADR 0001](adr/0001-webcam-on-tv-first.md) |
+| Test with a throwaway script on 50+ manually scored shots before building the app | Cheapest way to prove the approach wrong |
+| v1 starts fresh on the `dev` branch; only documentation is borrowed from the experiments | The one experiment that ran is not therefore the best design |
+| Bring `main` into other branches by merge, not rebase | Keeps history traceable |
+| `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |
+
+## Open
+
+- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. Not decided.
+- Form of the confidence score, and below what value the operator is asked.
+- Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
+- Whether the video signal can be tapped, and whether a camera can point at the card.
+- Meaning of the handwritten numbers on cards.

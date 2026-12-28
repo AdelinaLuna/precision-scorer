@@ -109,9 +109,9 @@ precision-scorer/
 ├── main.py                 # Entry point, GUI main window
 ├── requirements.txt        # Python dependencies
 ├── README.md              # This file
-├── AGENTS.md              # AI agent collaboration guide
-├── CLAUDE.md              # Claude conversation notes
-├── GEMINI.md              # Gemini conversation notes
+├── AGENTS.md              # Shared agent instructions
+├── CLAUDE.md              # Pointer to AGENTS.md
+├── GEMINI.md              # Pointer to AGENTS.md
 │
 ├── docs/                  # Documentation
 │   └── ARCHITECTURE.md    # Technical architecture details
@@ -140,9 +140,9 @@ precision-scorer/
 ## Documentation
 
 - **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Detailed technical architecture, algorithms, and implementation strategy
-- **[AGENTS.md](AGENTS.md)** - Guide for AI agent collaboration on this project
-- **[CLAUDE.md](CLAUDE.md)** - Notes from Claude conversations
-- **[GEMINI.md](GEMINI.md)** - Notes from Gemini conversations
+- **[AGENTS.md](AGENTS.md)** - Shared instructions for AI agents
+- **[Collaboration guide](docs/agent-log/collaboration-guide.md)** - How AI agents were used
+- **[Agent logs](docs/agent-log/)** - Notes from Claude and Gemini conversations
 
 ## Development Status
 
@@ -169,7 +169,7 @@ precision-scorer/
 
 ## Contributing
 
-This project was developed with assistance from AI coding agents (Claude and Gemini). See [AGENTS.md](AGENTS.md) for collaboration guidelines.
+This project was developed with assistance from AI coding agents (Claude and Gemini). See [AGENTS.md](AGENTS.md) for agent instructions.
 
 ## License
 

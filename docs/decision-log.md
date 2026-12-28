@@ -74,6 +74,17 @@ Question: how do the three detectors do on one-shot cards? 20 photos: 8 camera p
 - **`claude-opus-45`:** searches only inside the black circle, so it cannot see outer holes. It also missed clear holes inside it (cause not checked). With a calibration computed for 9 photos in place of the manual clicks it found 1 of 9 holes, with 37 false ones.
 - **Limits:** all real holes are near the centre. The simulated shots are one base photo with the hole moved. No real before/after pair exists.
 
+## LFM2-VL and SmolVLM test, 2026-12-28
+
+Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test: `prototype/small-vlm/` on branch `prototype/small-vlm`.
+
+- **No** for position and score: scores were right on 1 to 4 of 18 photos, and boxes landed within one pellet on at most 11 of 36 patches.
+- **Yes** for "is there a hole in this 40 mm patch?" on paper: 32 to 36 of 36 found, at most 1 false alarm in 36.
+- **On the TV picture only LFM2-VL-3B holds up:** 44 to 48 of 48 found, 0 to 5 false alarms in 48, across three wordings that mention the TV (30 of 48 with the paper wording). This rests on 3 finished cards.
+- About 7 to 12 s per answer on a CPU.
+
+Nothing is decided. The possible use is a yes/no check of a spot that another method proposes.
+
 ## Flag reasons
 
 | English | Português (BR) |

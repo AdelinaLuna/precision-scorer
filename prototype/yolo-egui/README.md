@@ -39,7 +39,7 @@ The first two rows come from `training/evaluate.py`, the last two from `cargo ru
 
 - **The 6 wrong scores are all flagged.** Three are within 0.4 mm of a line; in three the rings were not found (two half cards, and 74-6).
 - **It flags too much:** 22 of 32, where the expected scores flag 16. 9 flags are needless, mostly "Possible second hole", and 3 are missed, all on photos it scored right. The target is about 1 in 8.
-- **Unedited TV photos** (three finished cards, 10 holes, judged by eye): all 10 found, one false mark on a card.
+- **Unedited TV photos** (`testdata/tv-feed/`, three finished cards, 10 holes, judged by eye): all 10 found, one false mark on a card.
 - **Many torn, touching holes on paper:** several missed or merged. Not usable for scoring a finished card.
 - **Speed:** about 0.08 s per photo on an Intel Core Ultra 9 386H, without the graphics card. The model itself takes about 0.04 s on 4 threads. The range laptop is not measured.
 

@@ -42,6 +42,21 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 - Whether the video signal can be tapped, and whether a camera can point at the card.
 - Meaning of the handwritten numbers on cards.
 
+## VLM test, 2026-12-28
+
+Question: can a small vision-language model point at pellet holes without training? Code and method: `prototype/vlm/` on `dev`. Eight example photos, CPU only, a new laptop. True holes were marked by eye; merged clusters were not scored.
+
+| | Qwen3.5-4B | Qwen3.5-2B |
+|---|---|---|
+| Holes found, paper (of 22) | 22 | 11 |
+| False holes, paper | 5, all on one card | 8 |
+| Holes found, TV (of 3) | 3 | 1 |
+| False holes, TV | 16 | 6 |
+| Median centre error | 0.5 mm | 0.8 mm |
+| Seconds per image tile (4 per photo) | 38 | 24 |
+
+Reading: 4B is too slow to be the main shot finder and invents holes on the TV picture; 2B is not usable as tried. Still untested: 4B checking one crop that frame differencing proposes, which needs shot-by-shot recordings. Nothing is decided.
+
 ## Flag reasons
 
 | English | Português (BR) |

@@ -44,7 +44,7 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 
 ## VLM test, 2026-12-28
 
-Question: can a small vision-language model point at pellet holes without training? Code and method: `prototype/vlm/` on `dev`. Eight example photos, CPU only, a new laptop. True holes were marked by eye; merged clusters were not scored.
+Question: can a small vision-language model point at pellet holes without training? The prototype was scrapped on 2026-12-28; its code and method are in commit `ed4d78d` (`prototype/vlm/`). Eight example photos, CPU only, a new laptop. True holes were marked by eye; merged clusters were not scored.
 
 | | Qwen3.5-4B | Qwen3.5-2B |
 |---|---|---|

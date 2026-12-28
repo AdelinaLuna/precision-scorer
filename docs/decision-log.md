@@ -35,7 +35,7 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 
 ## Open
 
-- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. Decided after the throwaway test. See [candidate options](research/live-target-scoring/candidate-options.md).
+- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. A Rust/egui prototype with a YOLO model also works (see the YOLO test below). Decided after the throwaway test. See [candidate options](research/live-target-scoring/candidate-options.md).
 - Below what confidence value the operator is asked.
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
@@ -98,6 +98,27 @@ Lessons:
 Nothing is decided about using a model.
 
 From the range, same day: the handwritten number on a card is its target ID. Today a scorer looks at the TV, marks a clean shot's score, and otherwise notes the target ID to check that card in person. A needless flag is better than a missed one.
+
+## YOLO and Rust/egui test, 2026-12-29
+
+Question: is YOLO viable for finding the hole, and can a Rust/egui app run it? **Yes to both, for one shot at a time.** Code, model and full results: branch `prototype/yolo-egui` (`prototype/yolo-egui/`).
+
+A 2.4M-parameter YOLO26n, trained only on 6,000 drawn cards, tested on the 32 one-shot photos:
+
+| | Paper, 18 | TV, 14 |
+|---|---|---|
+| Surest detection is the real hole | 18 | 14 |
+| Median position error | 0.21 mm | 0.58 mm |
+| Right score | 15 | 11 |
+| Wrong score without a flag | 0 | 0 |
+
+- **No clicks.** The model also finds the 9 ring, which gives centre and scale; the printed rings are then fitted. The box around the whole black disc was 2 to 5 mm off as a centre, so do not use that.
+- **Drawn cards are enough to start.** No labelled photos were needed.
+- **Too many flags:** 22 of 32, mostly for a possible second hole. Comparing with the previous picture should remove most of them.
+- **Not for finished cards** with many torn, touching holes: several are missed.
+- **Speed:** about 0.08 s per photo on a new laptop's processor. The range laptop is not measured.
+- **Licence:** Ultralytics is AGPL-3.0, including trained models. Accepted: the app is for personal use and may be open-sourced under any licence.
+- **Limits:** few cards, mostly edited photos, and the set-up was chosen on these same photos. Real shot-by-shot recordings, starting from a clean card, are the next test.
 
 ## Flag reasons
 

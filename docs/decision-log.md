@@ -40,7 +40,7 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
 - Whether the video signal can be tapped, and whether a camera can point at the card.
-- Meaning of the handwritten numbers on cards.
+- Whether about 1 flag in 8 shots is still the right target, now that a needless flag is preferred to a missed one.
 
 ## VLM test, 2026-12-28
 
@@ -73,6 +73,31 @@ Question: how do the three detectors do on one-shot cards? 20 photos: 8 camera p
 - **Calibration:** clicking the outermost pixels of the black circle put the centre about 1 mm off on a tilted card. Click where the number axes cross the edge of the circle. The app must say so, or fit the printed rings.
 - **`claude-opus-45`:** searches only inside the black circle, so it cannot see outer holes. It also missed clear holes inside it (cause not checked). With a calibration computed for 9 photos in place of the manual clicks it found 1 of 9 holes, with 37 false ones.
 - **Limits:** all real holes are near the centre. The simulated shots are one base photo with the hole moved. No real before/after pair exists.
+
+## LFM2-VL and SmolVLM test, 2026-12-28
+
+Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test. Its code and full results are on branch `prototype/small-vlm` (commit `2799cea`, `prototype/small-vlm/`). Four models: LFM2-VL-3B, LFM2-VL-1.6B, LFM2.5-VL-1.6B, SmolVLM2-2.2B.
+
+| | Paper, 18 photos | TV, 14 pictures |
+|---|---|---|
+| Right score, best model | 4 of 18 | 6 of 14 |
+| Right score, always answering "10" | 10 of 18 | 9 of 14 |
+| "Is there a hole in this 40 mm patch?", LFM2-VL-3B | 32 of 36, no false alarms | 24 to 28 of 28, 0 to 5 false alarms in 30 |
+| Right score from ring geometry, hole position given | 18 of 18 | 13 of 14, the other flagged |
+
+Lessons:
+
+- **Do not ask a small VLM for a score, a position or whether to review.** All were unreliable. Asked if a hole is near a line, three of the four said yes to every picture.
+- **They can say whether a patch holds a hole.** Only LFM2-VL-3B does so reliably on the TV, at 7 to 12 s per answer on a new laptop's CPU. Its possible use is to double-check a spot that another method proposes.
+- **Wording matters as much as the model.** Naming the TV in the question raised LFM2-VL-3B from 17 to between 24 and 28 of 28, and made LFM2-VL-1.6B say yes to everything. Test several wordings, always with clean patches too.
+- **Plain geometry does the scoring.** `prototype/rings/` fits the printed rings, so tilt needs no clicks, and flags a hole within 1 mm of a line.
+- **Finding the hole is the open problem.** The position must be right to within about 0.5 to 1 mm. Boxes from the models were typically 2.4 to 3.9 mm off when they hit at all.
+- **Fit every ring.** Working outwards from one ring was up to 2 mm wrong on the AI-edited photos.
+- **The test pictures limit all of this.** Most are heavily edited, some in plain Paint, with visible leftovers. The TV pictures show only three cards. They are hard cases, not a sample of real input. Clean them up, or better, record real series shot by shot.
+
+Nothing is decided about using a model.
+
+From the range, same day: the handwritten number on a card is its target ID. Today a scorer looks at the TV, marks a clean shot's score, and otherwise notes the target ID to check that card in person. A needless flag is better than a missed one.
 
 ## Flag reasons
 

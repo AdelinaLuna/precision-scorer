@@ -1,0 +1,20 @@
+{
+ "simulated/gemini-1.jpg": {"values": [3], "flagged": false, "hole": [990, 301], "bull": [1006, 1067], "px_per_mm": 13.75},
+ "simulated/gemini-2.jpg": {"values": [3, 4], "flagged": true, "hole": [1768, 1052], "bull": [1007, 1066], "px_per_mm": 13.77},
+ "simulated/gemini-3.jpg": {"values": [8], "flagged": true, "hole": [1096, 874], "bull": [1004, 1067], "px_per_mm": 13.71},
+ "simulated/gemini-4.jpg": {"values": [3], "flagged": false, "hole": [1854, 1080], "bull": [1007, 1067], "px_per_mm": 13.77},
+ "simulated/gemini-5.jpg": {"values": [6], "flagged": false, "hole": [1157, 594], "bull": [1006, 1066], "px_per_mm": 13.74},
+ "simulated/gemini-6.jpg": {"values": [4], "flagged": true, "hole": [1755, 1054], "bull": [1007, 1066], "px_per_mm": 13.77},
+ "simulated/gemini-7.jpg": {"values": [4], "flagged": false, "hole": [1419, 471], "bull": [1006, 1066], "px_per_mm": 13.72},
+ "simulated/gemini-8.jpg": {"values": [4], "flagged": false, "hole": [1734, 1052], "bull": [1007, 1066], "px_per_mm": 13.77},
+ "simulated/card-2-1_outpainted.jpg": {"values": [10], "flagged": true, "hole": [998, 1137], "bull": [1008, 1179], "px_per_mm": 13.64},
+ "simulated/card-2-2_outpainted.jpg": {"values": [10], "flagged": true, "hole": [987, 1027], "bull": [1009, 1062], "px_per_mm": 13.24},
+ "simulated/card-2-3_upscaled.jpg": {"values": [10], "flagged": true, "hole": [2325, 2152], "bull": [2207, 2058], "px_per_mm": 31.73},
+ "simulated/card-x_upscaled.jpg": {"values": [10], "flagged": false, "hole": [1017, 2094], "bull": [1007, 2094], "px_per_mm": 27.46},
+ "camera/card-2-1_crop.jpg": {"values": [10], "flagged": true, "hole": [439, 320], "bull": [443, 338], "px_per_mm": 5.98},
+ "camera/card-2-2_crop.jpg": {"values": [10], "flagged": true, "hole": [433, 380], "bull": [443, 396], "px_per_mm": 5.8},
+ "camera/card-2-3.jpg": {"values": [10], "flagged": true, "hole": [465, 430], "bull": [442, 412], "px_per_mm": 6.29},
+ "camera/card-22-3.jpg": {"values": [10], "flagged": false, "hole": [550, 285], "bull": [551, 287], "px_per_mm": 5.6},
+ "camera/card-issf.jpg": {"values": [10], "flagged": false, "hole": [534, 390], "bull": [534, 391], "px_per_mm": 5.72},
+ "camera/card-x_closeup.jpg": {"values": [10], "flagged": false, "hole": [203, 419], "bull": [202, 419], "px_per_mm": 5.53}
+}

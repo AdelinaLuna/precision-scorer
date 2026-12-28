@@ -29,4 +29,4 @@ Whole ring values, judged by eye from the picture, **not** from measuring the ca
 
 Not single-hole, so not in the table: `camera/cards-2-1_2-2_2-3_composite.jpg` (three cards) and `camera/cards-22-3_issf.jpg` (two cards). Every hole in them is a 10.
 
-`truth.json` holds hole centres marked by eye, in pixels of the photo scaled to 1200 px on its long side, in the format `prototype/vlm/ask.py` reads.
+`truth.json` holds hole centres marked by eye, in pixels of the photo scaled to 1200 px on its long side.

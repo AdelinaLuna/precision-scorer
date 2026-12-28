@@ -10,3 +10,5 @@
 | Context and other | 2 | Card in front of the TV; a different target with pen-circled holes | Setup; old holes |
 
 Seen in the TV photos: rings appear as ellipses, scan lines, colour tint, a rolling band, cropped edges, small and merging holes. The TV has a video input on its front panel. All of them show finished cards, so shot-by-shot detection cannot be tested with them.
+
+A further 20 one-shot photos, added 2026-12-28, are in the repository: `prototype/testdata/one-shot/` on `dev`.

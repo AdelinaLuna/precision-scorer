@@ -57,6 +57,23 @@ Question: can a small vision-language model point at pellet holes without traini
 
 Reading: 4B is too slow to be the main shot finder and invents holes on the TV picture; 2B is not usable as tried. Still untested: 4B checking one crop that frame differencing proposes, which needs shot-by-shot recordings. Nothing is decided.
 
+## One-shot photo test, 2026-12-28
+
+Question: how do the three detectors do on one-shot cards? 20 photos: 8 camera pictures (WhatsApp copies or crops) and 12 simulated or AI-edited ones. Photos and expected scores: `prototype/testdata/one-shot/` on `dev`. Expected values and hole centres were judged by eye.
+
+| | Frame differencing | Qwen3.5-4B | `claude-opus-45` app, auto |
+|---|---|---|---|
+| Photos run | 8 (Gemini shots) | 14 (stopped early) | 20 |
+| Holes found | 8 of 8 | 13 of 14 | 7 of 23 |
+| False holes | none | 18 | 102 |
+| Values right | 5 of 8 | not measured | 5 of the 7 found |
+| Time per photo | not measured | about 100 s | not measured |
+
+- **Frame differencing:** the 3 wrong values were all near a ring line and flagged. But all 8 shots were flagged; the target is about 1 in 8. Its "clean card" was the median of the same 8 shots, not a real photo, so this favours it.
+- **Calibration:** clicking the outermost pixels of the black circle put the centre about 1 mm off on a tilted card. Click where the number axes cross the edge of the circle. The app must say so, or fit the printed rings.
+- **`claude-opus-45`:** searches only inside the black circle, so it cannot see outer holes. It also missed clear holes inside it (cause not checked). With a calibration computed for 9 photos in place of the manual clicks it found 1 of 9 holes, with 37 false ones.
+- **Limits:** all real holes are near the centre. The simulated shots are one base photo with the hole moved. No real before/after pair exists.
+
 ## Flag reasons
 
 | English | Português (BR) |

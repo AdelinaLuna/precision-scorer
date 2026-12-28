@@ -2,4 +2,5 @@ target/
 training/data/
 training/runs/
 *.pt
+!training/weights.pt
 !Cargo.lock

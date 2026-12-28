@@ -35,7 +35,7 @@ The model was trained only on 6,000 drawn cards (`training/cards.py`). No photo 
 | Right score in the app | 15 | 11 |
 | Wrong score without a flag | 0 | 0 |
 
-The first two rows come from the Python evaluation, the last two from `--check`.
+The first two rows come from `training/evaluate.py`, the last two from `cargo run -- --check`.
 
 - **The 6 wrong scores are all flagged.** Three are within 0.4 mm of a line; in three the rings were not found (two half cards, and 74-6).
 - **It flags too much:** 22 of 32, where the expected scores flag 16. 9 flags are needless, mostly "Possible second hole", and 3 are missed, all on photos it scored right. The target is about 1 in 8.
@@ -54,10 +54,18 @@ The first two rows come from the Python evaluation, the last two from `--check`.
 ```bash
 cd training
 pip install -r requirements.txt
-python cards.py 6000 && python train.py 960    # about 20 minutes on an RTX 5090 laptop
+python cards.py 6000 && python train.py 960    # about 20 minutes on an RTX 5090 laptop; replaces ../model.onnx
+python evaluate.py                             # position error on the test photos
 ```
 
-`train.py` is a tidied copy of the script that made `model.onnx` and has not been run itself.
+- `weights.pt` is the trained model in a form that can be trained further, for example on real recordings. `model.onnx` is the same model as the app uses it.
+- `evaluate.py` tests `weights.pt`; give it another file to test that one. New training results land in `runs/n960/weights/best.pt`.
+- `holes.json` holds the hole centres, marked by eye.
+- `train.py` was checked with a short run on 150 cards. The model itself was made with an earlier version of the same script.
+
+## Next: a camera feed
+
+The plan is in the [decision log](../../docs/decision-log.md), under "Camera feed plan". Nothing of it is built.
 
 ## Licence
 

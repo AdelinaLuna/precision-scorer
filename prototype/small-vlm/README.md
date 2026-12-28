@@ -54,7 +54,7 @@ The 14 pictures in `testdata/one-shot/tv-capture/`, target cropped out for the m
 | Right score | 6/14 | 0/14 | 1/14 | 0/14 |
 | "Near a line?" yes on flagged / clean | 1/7, 0/7 | 7/7, 7/7 | 7/7, 7/7 | 7/7, 7/7 |
 
-Always answering "10" would score 10/14. No model can tell which shots need review.
+Always answering "10" would score 9/14. No model can tell which shots need review.
 
 ### Geometry instead of a model
 

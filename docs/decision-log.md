@@ -76,7 +76,7 @@ Question: how do the three detectors do on one-shot cards? 20 photos: 8 camera p
 
 ## LFM2-VL and SmolVLM test, 2026-12-28
 
-Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test. Its code and full results are on branch `prototype/small-vlm` (commit `2799cea`, `prototype/small-vlm/`). Four models: LFM2-VL-3B, LFM2-VL-1.6B, LFM2.5-VL-1.6B, SmolVLM2-2.2B.
+Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test. The prototype was scrapped on 2026-12-28; its code and full results are in commit `2799cea` (`prototype/small-vlm/`). Four models: LFM2-VL-3B, LFM2-VL-1.6B, LFM2.5-VL-1.6B, SmolVLM2-2.2B.
 
 | | Paper, 18 photos | TV, 14 pictures |
 |---|---|---|
@@ -90,7 +90,7 @@ Lessons:
 - **Do not ask a small VLM for a score, a position or whether to review.** All were unreliable. Asked if a hole is near a line, three of the four said yes to every picture.
 - **They can say whether a patch holds a hole.** Only LFM2-VL-3B does so reliably on the TV, at 7 to 12 s per answer on a new laptop's CPU. Its possible use is to double-check a spot that another method proposes.
 - **Wording matters as much as the model.** Naming the TV in the question raised LFM2-VL-3B from 17 to between 24 and 28 of 28, and one such wording made LFM2-VL-1.6B say yes to everything. Test several wordings, always with clean patches too.
-- **Plain geometry does the scoring.** `prototype/rings/` fits the printed rings, so tilt needs no clicks, and flags a hole within 1 mm of a line.
+- **Plain geometry does the scoring.** Fitting the printed rings means tilt needs no clicks, and a hole within 1 mm of a line can be flagged. The script was scrapped too; it is in commit `afe42b3` (`prototype/rings/`).
 - **Finding the hole is the open problem.** The position must be right to within about 0.5 to 1 mm. Boxes from the models were typically 2.4 to 3.9 mm off when they hit at all.
 - **Fit every ring.** Working outwards from one ring was up to 2 mm wrong on the AI-edited photos.
 - **The test pictures limit all of this.** Most are heavily edited, some in plain Paint, with visible leftovers. The TV pictures show only three cards. They are hard cases, not a sample of real input. Clean them up, or better, record real series shot by shot.

@@ -13,12 +13,3 @@ On the first picture (clean target), click the top, right, bottom and left edge 
 A source can also be a folder of pictures, one per state: clean, after shot 1, after shot 2, ...
 
 Not handled: CRT tube curvature, a camera that is moved by more than a small shake, and a pellet passing cleanly through an existing hole (nothing to see). Confidence values are uncalibrated, and the thresholds at the top of `score.py` are untuned on real recordings.
-
-## Ring geometry
-
-`rings/` answers a second question: once the hole is found, can the printed rings alone give the score and the "check this" flag? They can, on 31 of 32 test photos, and the other is flagged. It does not find the hole; positions were marked by hand in the JSON files there. Lessons are in the [decision log](../docs/decision-log.md#lfm2-vl-and-smolvlm-test-2026-12-28).
-
-```bash
-python rings/rings.py     # value, distance to the nearest line, flag
-python rings/jitter.py    # how exact the hole position must be
-```

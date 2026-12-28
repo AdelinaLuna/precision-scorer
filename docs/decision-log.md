@@ -27,7 +27,7 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | Decision | Why |
 |---|---|
 | Webcam on the TV first | [ADR 0001](adr/0001-webcam-on-tv-first.md) |
-| Test with a throwaway script on 50+ manually scored shots before building the app | Cheapest way to prove the approach wrong |
+| Test on 50+ manually scored shots before any accuracy claim or use at the range | Cheapest way to prove the approach wrong. Until 2026-12-29 this was also required before building; the YOLO prototype was judged enough to start ([spec](https://github.com/AdelinaLuna/precision-scorer/issues/3)) |
 | v1 starts fresh on the `dev` branch; only documentation is borrowed from the experiments | The one experiment that ran is not therefore the best design |
 | ~~Choose language and stack only after the throwaway test on recorded shots~~ | Replaced on 2026-12-29 by ADR 0002. The recorded test still decides whether the method is good enough |
 | A small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app (2026-12-29) | [ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md) |

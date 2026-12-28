@@ -14,6 +14,8 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | Operator may add, move or delete shots, with a mandatory comment | Corrections must be explainable later |
 | Whole ring values, no decimals (working assumption) | Decimals read from a TV picture would suggest false precision |
 | Every assigned score has a confidence score | The operator needs to see which scores to check |
+| The operator sees a "check this" flag and its reason; the confidence number is only saved | A percentage means little until measured against manual scoring |
+| Every reason shown to the operator is available in Brazilian Portuguese | The operators at the range read it |
 | New shots are recorded without waiting for confirmation | Confirming each one adds work beside manual scoring |
 | Each series is saved: pictures, scores, corrections, comments, manual total | Needed to measure the trial; becomes test material |
 | Asking the operator about 1 shot in 8 is acceptable (starting target) | To be agreed with the range |
@@ -32,8 +34,18 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 
 ## Open
 
-- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. Not decided.
-- Form of the confidence score, and below what value the operator is asked.
+- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. Not decided. See [candidate options](research/live-target-scoring/candidate-options.md).
+- Below what confidence value the operator is asked.
+- Whether the whole app, not only the reasons, is in Brazilian Portuguese.
+- Whether to choose the stack after the throwaway test (proposed).
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
 - Whether the video signal can be tapped, and whether a camera can point at the card.
 - Meaning of the handwritten numbers on cards.
+
+## Flag reasons
+
+| English | Português (BR) |
+|---|---|
+| Near a ring line | Perto da linha de um anel |
+| Overlapping hole | Furos sobrepostos |
+| Poor picture | Imagem ruim |

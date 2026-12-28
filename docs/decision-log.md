@@ -1,6 +1,6 @@
 # Decision log
 
-What was decided and why, for later arguing. Scope is tracked in [issue #1](https://github.com/AdelinaLuna/precision-scorer/issues/1), test material in [issue #2](https://github.com/AdelinaLuna/precision-scorer/issues/2). Terms are in [GLOSSARY.md](../GLOSSARY.md). All entries are from 2026-12-28.
+What was decided and why, for later arguing. Scope is tracked in [issue #1](https://github.com/AdelinaLuna/precision-scorer/issues/1), test material in [issue #2](https://github.com/AdelinaLuna/precision-scorer/issues/2). Terms are in [GLOSSARY.md](../GLOSSARY.md). All entries are from 2026-12-28 unless they say otherwise.
 
 ## Product
 
@@ -29,13 +29,15 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | Webcam on the TV first | [ADR 0001](adr/0001-webcam-on-tv-first.md) |
 | Test with a throwaway script on 50+ manually scored shots before building the app | Cheapest way to prove the approach wrong |
 | v1 starts fresh on the `dev` branch; only documentation is borrowed from the experiments | The one experiment that ran is not therefore the best design |
-| Choose language and stack only after the throwaway test, written in Python without committing the app to it | The test shows what the vision part needs |
+| ~~Choose language and stack only after the throwaway test on recorded shots~~ | Replaced on 2026-12-29 by ADR 0002. The recorded test still decides whether the method is good enough |
+| A small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app (2026-12-29) | [ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md) |
+| AGPL-3.0 is acceptable (2026-12-29) | The app is for personal use; Ultralytics YOLO and models trained with it need it |
 | Bring `main` into other branches by merge, not rebase | Keeps history traceable |
 | `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |
 
 ## Open
 
-- **Language and stack.** The research suggests Python, OpenCV and PySide6 with no trained model at first. Decided after the throwaway test. See [candidate options](research/live-target-scoring/candidate-options.md).
+- **Webcam capture from Rust, a Windows build, and speed on the range laptops.** None has been tried ([ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md)).
 - Below what confidence value the operator is asked.
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
@@ -98,6 +100,46 @@ Lessons:
 Nothing is decided about using a model.
 
 From the range, same day: the handwritten number on a card is its target ID. Today a scorer looks at the TV, marks a clean shot's score, and otherwise notes the target ID to check that card in person. A needless flag is better than a missed one.
+
+## YOLO and Rust/egui test, 2026-12-29
+
+Question: is YOLO viable for finding the hole, and can a Rust/egui app run it? **Yes to both, for one shot at a time.** Code, model and full results: branch [`prototype/yolo-egui`](https://github.com/AdelinaLuna/precision-scorer/tree/prototype/yolo-egui/prototype/yolo-egui).
+
+A 2.4M-parameter YOLO26n, trained only on 6,000 drawn cards, tested on the 32 one-shot photos:
+
+| | Paper, 18 | TV, 14 |
+|---|---|---|
+| Surest detection is the real hole | 18 | 14 |
+| Median position error | 0.21 mm | 0.58 mm |
+| Right score | 15 | 11 |
+| Wrong score without a flag | 0 | 0 |
+
+- **No clicks.** The model also finds the 9 ring, which gives centre and scale; the printed rings are then fitted. The box around the whole black disc was 2 to 5 mm off as a centre, so do not use that.
+- **Drawn cards are enough to start.** No labelled photos were needed.
+- **Too many flags:** 22 of 32, mostly for a possible second hole. Comparing with the previous picture should remove most of them.
+- **Not for finished cards** with many torn, touching holes: several are missed.
+- **Speed:** about 0.08 s per photo on a new laptop's processor. The range laptop is not measured.
+- **Limits:** few cards, mostly edited photos, and the set-up was chosen on these same photos. Real shot-by-shot recordings, starting from a clean card, are the next test.
+
+## Camera feed plan, 2026-12-29
+
+Not built or tested. It follows from the YOLO test and competition mode: start on a clean card, one shot at a time.
+
+1. **Clean card.** Read it for a second or two. Remember every mark that already looks like a hole (board damage, the bullseye) and what it looks like. Ignore it only while the picture there stays the same; otherwise a shot in the bullseye would be missed.
+2. **Watch.** Read about 2 frames per second. One reading takes about 0.08 s on a new laptop.
+3. **Shot detected.** A new hole counts once it is seen in the same place in several frames in a row. This rejects flicker, the rolling band and a passing hand.
+4. **Score.** Combine the position over those frames, score it, add it to the known holes, wait for the next.
+
+Compare positions in mm on the card, not in pixels, so that a small camera bump does not matter. If the rings are lost, pause.
+
+Known to stay hard:
+
+- **Touching holes.** YOLO may see two as one. If the picture changed there, flag it.
+- **A shot through an existing hole.** Nothing to see; the operator adds it.
+- **Shots near a line.** Still flagged. More frames reduce random error, not a steady offset.
+- **The camera.** 1080p should be enough if the TV fills the picture, because the model works at 960 px. Focus, exposure and flicker are unknown. WSL had no camera, so a live version should run as a normal Windows program; recorded video works anywhere.
+
+**Needed first:** a video of the TV from a fixed camera, starting on a clean card, with 5 to 10 shots and the manual score of each. It also gives the first test of false alarms on a clean card.
 
 ## Flag reasons
 

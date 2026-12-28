@@ -1,6 +1,6 @@
 # Candidate options
 
-Recorded 2026-12-28 from a handover note supplied to the project, checked against the [research report](report.md) and [notes](notes/). **Nothing here is decided.** Claims marked "unverified" were not checked.
+Recorded 2026-12-28 from a handover note supplied to the project, checked against the [research report](report.md) and [notes](notes/). **This page records the options, not the decision**, which is [ADR 0002](../../adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md). Claims marked "unverified" were not checked.
 
 ## Models and methods
 
@@ -8,7 +8,7 @@ Recorded 2026-12-28 from a handover note supplied to the project, checked agains
 |---|---|---|---|
 | Frame differencing on a rectified picture | No training data; explainable | Weak on overlapping holes and camera bumps | First to test |
 | Small CNN that checks the difference blob | Small; targets the observed failures | Needs logged and synthetic shots | If differencing falls short |
-| YOLO11n-pose or YOLOv8n-pose (hole centre as keypoint) | 2.9M to 3.3M parameters; gives a centre point | **AGPL-3.0 or paid**, including trained weights; this repo is public and has no licence yet | Candidate, only if AGPL is accepted |
+| YOLO11n-pose or YOLOv8n-pose (hole centre as keypoint) | 2.9M to 3.3M parameters; gives a centre point | **AGPL-3.0 or paid**, including trained weights; this repo is public and has no licence yet | AGPL accepted on 2026-12-29. A plain YOLO26n detector (2.4M, box centre as the hole centre) was tried and chosen |
 | D-FINE N/S, RF-DETR Nano | Apache-2.0 | Box, not centre; RF-DETR Nano has 30.5M parameters | Candidate full detector |
 | RF-DETR Atto/Femto/Pico | 7.4M to 8.4M parameters | PML 1.0 licence, not Apache | Unlikely |
 | DEIMv2 Atto/Femto | About 0.5M to 1.0M parameters | Licence file needs reading; small boxes may need tuning (unverified) | Candidate after licence check |

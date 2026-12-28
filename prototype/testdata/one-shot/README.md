@@ -9,7 +9,7 @@ Whole ring values, judged by eye from the picture, **not** from measuring the ca
 | Photo | Card | Expected | Note |
 |---|---|---|---|
 | `simulated/gemini-1.jpg` | 2-6 | 3 | borderline |
-| `simulated/gemini-2.jpg` | 2-6 | 4 | borderline: touches the 4 line |
+| `simulated/gemini-2.jpg` | 2-6 | 4 | ambiguous: the ragged hole touches the 4 line, but a 4.5 mm pellet at its middle misses it by 0.5 mm (3) |
 | `simulated/gemini-3.jpg` | 2-3 | 8 | borderline: could be 9 |
 | `simulated/gemini-4.jpg` | 2-6 | 3 | |
 | `simulated/gemini-5.jpg` | 2-4 | 6 | |

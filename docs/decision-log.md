@@ -83,7 +83,10 @@ Question: can either read a shot from a photo? A fresh prototype, independent of
 - **On the TV picture only LFM2-VL-3B holds up:** 44 to 48 of 48 found, 0 to 5 false alarms in 48, across three wordings that mention the TV (30 of 48 with the paper wording). This rests on 3 finished cards.
 - About 7 to 12 s per answer on a CPU.
 
-Nothing is decided. The possible use is a yes/no check of a spot that another method proposes.
+- **On the 14 one-shot TV pictures** the pattern is the same: LFM2-VL-3B says "hole" on 24 to 28 of 28 patches and on 0 to 5 of 30 clean ones. It scores 6 of 14 right, fewer than always answering "10", and no model can tell which shots need review.
+- **Plain geometry does the scoring:** fitting the printed rings gives the right value on 31 of 32 photos, and flags the other. It must be given the hole position to within about 0.5 to 1 mm.
+
+Nothing is decided. The possible use of a model is a yes/no check of a spot that another method proposes.
 
 ## Flag reasons
 

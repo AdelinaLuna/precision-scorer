@@ -1,6 +1,6 @@
 """PROTOTYPE, throwaway: can LFM2-VL or SmolVLM read a shot from a photo? See README.md.
 
-    python probe.py LLAMA_SERVER MODEL.gguf MMPROJ.gguf [--cpu | --tv DIR]
+    python probe.py LLAMA_SERVER MODEL.gguf MMPROJ.gguf [--cpu | --tv DIR | --tv-capture]
 
 Four questions, easiest first: is there a hole in this patch, where is it, where is it on the whole photo,
 what does it score. Raw answers go to out/, one file per model.
@@ -40,6 +40,8 @@ LOCATE = ('Detect all instances of: bullet hole. Response must be a JSON array: 
           '[{"label": ..., "bbox": [x1, y1, x2, y2]}, ...]. Coordinates are normalized to [0,1].')
 SCORE = ("This paper shooting target has one bullet hole. The rings are worth 1 to 10 points, 10 at the centre. "
          "How many points is the shot worth? Answer only with the number.")
+NEAR_LINE = ("This close-up shows a bullet hole in a shooting target with printed ring lines. "
+             "Does the edge of the hole touch or nearly touch a ring line? Answer only yes or no.")
 
 # Marked for this probe from the pixels: value(s), hole centre, target centre (all px of the photo), px per mm.
 # gemini-2 accepts two values: the ragged hole touches the 4 line, a 4.5 mm pellet at its middle does not.
@@ -59,12 +61,12 @@ def ask(image, prompt, tokens):
     return text, time.time() - start
 
 
-def patch(photo, centre, scale):
-    """PATCH_MM square around centre, enlarged to 512 px. Returns (image, top-left, side in photo px)."""
-    side = PATCH_MM * scale
+def patch(photo, centre, scale, mm=PATCH_MM, px=512):
+    """Square of mm around centre, resized to px. Returns (image, top-left, side in photo px)."""
+    side = mm * scale
     corner = np.array(centre) - side / 2
-    m = np.array([[512 / side, 0, -corner[0] * 512 / side], [0, 512 / side, -corner[1] * 512 / side]])
-    return cv2.warpAffine(photo, m, (512, 512), flags=cv2.INTER_CUBIC), corner, side
+    m = np.array([[px / side, 0, -corner[0] * px / side], [0, px / side, -corner[1] * px / side]])
+    return cv2.warpAffine(photo, m, (px, px), flags=cv2.INTER_CUBIC), corner, side
 
 
 def patches(photo, t, rng):
@@ -118,6 +120,50 @@ def run_tv(name, out, folder):
     (out / f"{name}.tv.json").write_text(json.dumps(log, indent=1))
 
 
+def run_capture(name, out):
+    """The one-shot TV pictures. Models get the target cropped out, which is easier than the whole TV."""
+    rng = random.Random(1)
+    yes = {q: [] for q in [IS_HOLE, *TV_PROMPTS]}
+    log, near, whole, scores, flags = [], [], [], [], []
+    for file, t in json.loads((HERE / "tv_capture_marks.json").read_text()).items():
+        photo = cv2.imread(str(PHOTOS / file))
+        hole, bull, s = np.array(t["hole"]), np.array(t["bull"]), t["px_per_mm"]
+        spots = [(has, c) for has, c in patches(photo, t, rng)]
+        if t["values"] == [8]:  # far enough out to show the bullseye, where a hole was edited away, without the hole
+            spots.append((False, bull + (bull - hole) / np.linalg.norm(hole - bull) * 13 * s))
+        for has, centre in spots:
+            image, corner, side = patch(photo, centre, s)
+            for q in yes:
+                text, _ = ask(image, q, 10)
+                yes[q].append((has, text.strip().lower().startswith("yes")))
+                log.append([file, has, q, text])
+            if has:
+                text, _ = ask(image, LOCATE, 300)
+                near.append(hits(text, (hole - corner) * 512 / side, (512, 512), PATCH_MM / 512))
+                log.append([file, has, "locate", text])
+        target, corner, side = patch(photo, bull, s, 130, 1024)
+        text, _ = ask(target, LOCATE, 300)
+        whole.append(hits(text, (hole - corner) * 1024 / side, (1024, 1024), 130 / 1024))
+        text2, _ = ask(target, SCORE, 10)
+        number = re.search(r"\d+", text2)
+        scores.append((t["values"], int(number[0]) if number else None))
+        text3, _ = ask(patch(photo, hole, s, 20)[0], NEAR_LINE, 10)
+        flags.append((t["flagged"], text3.strip().lower().startswith("yes")))
+        log.append([file, "target", text, text2, text3])
+    (out / f"{name}.capture.json").write_text(json.dumps(log, indent=1))
+    print(f"\n{name}, one-shot TV pictures")
+    for q, a in yes.items():
+        print(f"1 hole in patch?   yes on {sum(y for h, y in a if h)}/{sum(h for h, _ in a)} with a hole, "
+              f"{sum(y for h, y in a if not h)}/{sum(not h for h, _ in a)} without: {q[:45]}...")
+    for label, found in (("patch", near), ("target", whole)):
+        print(f"where, {label}: {sum(d is not None and d <= 4.5 for d, _ in found)}/{len(found)} within one pellet, "
+              f"{sum(n for _, n in found)} false boxes")
+    print(f"score, target: {sum(a in v for v, a in scores)}/{len(scores)} right, "
+          f"(expected, answer) {[(v[0], a) for v, a in scores]}")
+    print(f"near a line?   yes on {sum(y for f, y in flags if f)}/{sum(f for f, _ in flags)} flagged, "
+          f"{sum(y for f, y in flags if not f)}/{sum(not f for f, _ in flags)} clean")
+
+
 def run_cpu(name):
     file, t = next(iter(TRUTH.items()))
     photo = cv2.imread(str(PHOTOS / file))
@@ -152,6 +198,7 @@ def main():
     ap.add_argument("mmproj")
     ap.add_argument("--cpu", action="store_true", help="only time four yes/no answers without a GPU")
     ap.add_argument("--tv", type=Path, metavar="DIR", help="only ask 'is there a hole' on the TV photos in DIR")
+    ap.add_argument("--tv-capture", action="store_true", help="the one-shot TV pictures instead of the paper ones")
     args = ap.parse_args()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
@@ -169,7 +216,8 @@ def main():
                 break
             except OSError:
                 time.sleep(0.5)
-        run_tv(name, out, args.tv) if args.tv else run_cpu(name) if args.cpu else run(name, out)
+        run_tv(name, out, args.tv) if args.tv else run_cpu(name) if args.cpu else run_capture(name, out) \
+            if args.tv_capture else run(name, out)
     finally:
         server.terminate()
         server.wait()

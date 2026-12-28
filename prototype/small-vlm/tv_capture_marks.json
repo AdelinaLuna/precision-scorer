@@ -1,0 +1,16 @@
+{
+ "tv-capture/20230708_180554_74-6_score-10_flagged-for-X.jpg": {"values": [10], "flagged": true, "hole": [2119, 1482], "bull": [1985, 1557], "px_per_mm": 26.47},
+ "tv-capture/20251215_212248_33-2_score-10.jpg": {"values": [10], "flagged": false, "hole": [1021, 1021], "bull": [1069, 1016], "px_per_mm": 10.11},
+ "tv-capture/20251215_212248_33-2_score-10_flagged.jpg": {"values": [10], "flagged": true, "hole": [1026, 1022], "bull": [1069, 1016], "px_per_mm": 10.11},
+ "tv-capture/20251215_212248_33-2_score-X.jpg": {"values": [10], "flagged": false, "hole": [1080, 1030], "bull": [1078, 1028], "px_per_mm": 10.03},
+ "tv-capture/20251215_212248_33-2_score-X_flagged-2.jpg": {"values": [10], "flagged": true, "hole": [1074, 1046], "bull": [1094, 1040], "px_per_mm": 10.36},
+ "tv-capture/20251215_213935_33-7_cropped-10_flagged.jpg": {"values": [10], "flagged": true, "hole": [1182, 1141], "bull": [1197, 1061], "px_per_mm": 10.75},
+ "tv-capture/20251215_213935_33-7_cropped-8.jpg": {"values": [8], "flagged": false, "hole": [1343, 941], "bull": [1196, 1061], "px_per_mm": 10.75},
+ "tv-capture/20251215_213935_33-7_cropped-9_flagged.jpg": {"values": [9], "flagged": true, "hole": [1183, 1144], "bull": [1197, 1061], "px_per_mm": 10.75},
+ "tv-capture/20251215_213935_33-7_cropped-X.jpg": {"values": [10], "flagged": false, "hole": [1188, 1073], "bull": [1197, 1061], "px_per_mm": 10.75},
+ "tv-capture/20251215_214008_33-7_rolling-band-10_flagged.jpg": {"values": [10], "flagged": true, "hole": [1959, 1704], "bull": [1984, 1578], "px_per_mm": 17.69},
+ "tv-capture/20251215_214008_33-7_rolling-band-8.jpg": {"values": [8], "flagged": false, "hole": [2232, 1387], "bull": [1986, 1577], "px_per_mm": 17.75},
+ "tv-capture/20251215_214008_33-7_rolling-band-9.jpg": {"values": [9], "flagged": false, "hole": [1959, 1721], "bull": [1980, 1579], "px_per_mm": 17.61},
+ "tv-capture/20251215_214008_33-7_rolling-band-9_flagged.jpg": {"values": [9], "flagged": true, "hole": [1957, 1712], "bull": [1980, 1580], "px_per_mm": 17.61},
+ "tv-capture/20251215_214008_33-7_rolling-band-X.jpg": {"values": [10], "flagged": false, "hole": [1966, 1594], "bull": [1986, 1577], "px_per_mm": 17.74}
+}

@@ -40,7 +40,7 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
 - Whether the video signal can be tapped, and whether a camera can point at the card.
-- Meaning of the handwritten numbers on cards.
+- Whether about 1 flag in 8 shots is still the right target, now that a needless flag is preferred to a missed one.
 
 ## VLM test, 2026-12-28
 
@@ -76,17 +76,28 @@ Question: how do the three detectors do on one-shot cards? 20 photos: 8 camera p
 
 ## LFM2-VL and SmolVLM test, 2026-12-28
 
-Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test: `prototype/small-vlm/` on branch `prototype/small-vlm`.
+Question: can either read a shot from a photo? A fresh prototype, independent of the earlier VLM test. Its code and full results are on branch `prototype/small-vlm` (commit `2799cea`, `prototype/small-vlm/`). Four models: LFM2-VL-3B, LFM2-VL-1.6B, LFM2.5-VL-1.6B, SmolVLM2-2.2B.
 
-- **No** for position and score: scores were right on 1 to 4 of 18 photos, and boxes landed within one pellet on at most 11 of 36 patches.
-- **Yes** for "is there a hole in this 40 mm patch?" on paper: 32 to 36 of 36 found, at most 1 false alarm in 36.
-- **On the TV picture only LFM2-VL-3B holds up:** 44 to 48 of 48 found, 0 to 5 false alarms in 48, across three wordings that mention the TV (30 of 48 with the paper wording). This rests on 3 finished cards.
-- About 7 to 12 s per answer on a CPU.
+| | Paper, 18 photos | TV, 14 pictures |
+|---|---|---|
+| Right score, best model | 4 of 18 | 6 of 14 |
+| Right score, always answering "10" | 10 of 18 | 9 of 14 |
+| "Is there a hole in this 40 mm patch?", LFM2-VL-3B | 32 of 36, no false alarms | 24 to 28 of 28, 0 to 5 false alarms in 30 |
+| Right score from ring geometry, hole position given | 18 of 18 | 13 of 14, the other flagged |
 
-- **On the 14 one-shot TV pictures** the pattern is the same: LFM2-VL-3B says "hole" on 24 to 28 of 28 patches and on 0 to 5 of 30 clean ones. It scores 6 of 14 right, fewer than always answering "10", and no model can tell which shots need review.
-- **Plain geometry does the scoring:** fitting the printed rings gives the right value on 31 of 32 photos, and flags the other. It must be given the hole position to within about 0.5 to 1 mm.
+Lessons:
 
-Nothing is decided. The possible use of a model is a yes/no check of a spot that another method proposes.
+- **Do not ask a small VLM for a score, a position or whether to review.** All were unreliable. Asked if a hole is near a line, three of the four said yes to every picture.
+- **They can say whether a patch holds a hole.** Only LFM2-VL-3B does so reliably on the TV, at 7 to 12 s per answer on a new laptop's CPU. Its possible use is to double-check a spot that another method proposes.
+- **Wording matters as much as the model.** Naming the TV in the question raised LFM2-VL-3B from 17 to between 24 and 28 of 28, and made LFM2-VL-1.6B say yes to everything. Test several wordings, always with clean patches too.
+- **Plain geometry does the scoring.** `prototype/rings/` fits the printed rings, so tilt needs no clicks, and flags a hole within 1 mm of a line.
+- **Finding the hole is the open problem.** The position must be right to within about 0.5 to 1 mm. Boxes from the models were typically 2.4 to 3.9 mm off when they hit at all.
+- **Fit every ring.** Working outwards from one ring was up to 2 mm wrong on the AI-edited photos.
+- **The test pictures limit all of this.** Most are heavily edited, some in plain Paint, with visible leftovers. The TV pictures show only three cards. They are hard cases, not a sample of real input. Clean them up, or better, record real series shot by shot.
+
+Nothing is decided about using a model.
+
+From the range, same day: the handwritten number on a card is its target ID. Today a scorer looks at the TV, marks a clean shot's score, and otherwise notes the target ID to check that card in person. A needless flag is better than a missed one.
 
 ## Flag reasons
 

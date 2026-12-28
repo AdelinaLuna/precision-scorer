@@ -11,4 +11,4 @@
 
 Seen in the TV photos: rings appear as ellipses, scan lines, colour tint, a rolling band, cropped edges, small and merging holes. The TV has a video input on its front panel. All of them show finished cards, so shot-by-shot detection cannot be tested with them.
 
-A further 34 one-shot photos (20 of cards, 14 of the TV), added 2026-12-28, are in the repository: `prototype/testdata/one-shot/` on `dev`.
+A further 34 one-shot photos (20 of cards, 14 of the TV), added 2026-12-28, are in the repository: `prototype/testdata/one-shot/` on `dev`. Most are heavily edited, so they do not represent real input; see the README there.

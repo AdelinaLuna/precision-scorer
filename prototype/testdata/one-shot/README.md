@@ -2,6 +2,18 @@
 
 Test data. `camera/` holds pictures of real cards (WhatsApp copies and crops). `simulated/` holds AI-edited pictures: one real photo with the shot moved around (`gemini-*`), or an upscaled or extended copy of a camera picture. The Google provenance records in those files are kept. `tv-capture/` holds photos of the range's TV. The 33-2 and 33-7 pictures are edited: the original photos show finished cards, and each copy keeps one shot.
 
+## How far to trust these pictures
+
+Most of them are heavily edited, some in plain Paint, and the edits left marks. They are hard cases for a detector, but not clean synthetic samples, and they do not represent what the app will see at the range. A detector may react to an edit instead of a hole, or be blamed for one. Clean the leftovers before judging a detector on them; real shot-by-shot recordings are better still.
+
+Leftovers seen so far:
+
+- `tv-capture/*_33-7_cropped-10_flagged.jpg` and `*_33-7_cropped-9_flagged.jpg`: a dark dot in the bullseye that looks like a second hole. The first also has a reddish smudge between the hole and the ring.
+- `tv-capture/*_33-2_score-10.jpg`: a smaller dark mark in the bullseye, and blocky patches where holes were painted over. The patches are also in `*_33-2_score-10_flagged.jpg`.
+- `tv-capture/*_33-7_cropped-8.jpg`: the centre rings are smeared away.
+- `tv-capture/*_rolling-band-*.jpg`: the inner ring is patched and looks square, except in the X picture.
+- `simulated/gemini-*`: the ring spacing does not match the nominal card, by up to about 2 mm at the outer rings.
+
 ## Expected scores
 
 Whole ring values, judged by eye from the picture, **not** from measuring the card. A hole touching a ring line gets the higher value. "Borderline" means within about 1 mm of changing.

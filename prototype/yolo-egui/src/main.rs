@@ -1,21 +1,29 @@
 //! PROTOTYPE, throwaway. Question: can a Rust/egui app read a card with a small YOLO model, and is it fast enough?
 //!
-//!     cargo run                 all one-shot test photos
-//!     cargo run -- <folder>     your own .jpg files
-//!     cargo run -- --check      no window: print every reading beside the expected score
+//!     cargo run                          the one-shot test photos
+//!     cargo run -- <folder>              your own .jpg files
+//!     cargo run -- --check [<folder>]    no window: print every reading, beside the expected score if there is one
 
 mod detect;
 mod rings;
 
 use detect::Reading;
+use image::ImageDecoder;
 use eframe::egui::{self, Align2, Color32, FontId, Pos2, Stroke, pos2, vec2};
 use ort::session::Session;
 use std::{collections::HashMap, path::{Path, PathBuf}, sync::mpsc};
 
-const PHOTOS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../testdata/one-shot");
-const MODEL: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/model.onnx");
+const PROJECT: &str = env!("CARGO_MANIFEST_DIR");
+const PHOTOS: &str = "../testdata/one-shot";
+const LIBRARY: &str = if cfg!(windows) { "onnxruntime.dll" } else { "libonnxruntime.so" };
 const GREEN: Color32 = Color32::from_rgb(60, 220, 110);
 const AMBER: Color32 = Color32::from_rgb(255, 180, 40);
+
+/// A file next to the program (as made by package.sh), or else in the project folder (cargo run).
+fn find(beside: &str, in_project: &str) -> String {
+    let near = std::env::current_exe().unwrap().with_file_name(beside);
+    if near.exists() { near } else { Path::new(PROJECT).join(in_project) }.display().to_string()
+}
 
 struct Photo {
     name: String,
@@ -38,9 +46,9 @@ impl Photo {
     }
 }
 
-/// Expected values from the table in the test photos' README.
-fn expected() -> HashMap<String, (u8, bool, String)> {
-    let text = std::fs::read_to_string(format!("{PHOTOS}/README.md")).unwrap_or_default();
+/// Expected values, if the folder has a README.md with a table like the one of the test photos.
+fn expected(dir: &Path) -> HashMap<String, (u8, bool, String)> {
+    let text = std::fs::read_to_string(dir.join("README.md")).unwrap_or_default();
     text.lines().filter_map(|l| {
         let c: Vec<_> = l.split('|').map(str::trim).collect();
         let name = c.get(1)?.strip_prefix('`')?.strip_suffix('`')?;
@@ -52,14 +60,18 @@ fn expected() -> HashMap<String, (u8, bool, String)> {
 fn files(dir: &Path) -> Vec<PathBuf> {
     let mut out: Vec<_> = std::fs::read_dir(dir).into_iter().flatten().flatten().flat_map(|e| {
         let p = e.path();
-        if p.is_dir() { files(&p) } else if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("jpg")) { vec![p] } else { vec![] }
+        if p.is_dir() { files(&p) } else if p.extension().is_some_and(|x| x.eq_ignore_ascii_case("jpg") || x.eq_ignore_ascii_case("jpeg")) { vec![p] } else { vec![] }
     }).collect();
     out.sort();
     out
 }
 
 fn load(model: &mut Session, dir: &Path, path: &Path, expected: &HashMap<String, (u8, bool, String)>) -> Option<Photo> {
-    let img = image::open(path).ok()?.to_rgb8();
+    let mut file = image::ImageReader::open(path).ok()?.into_decoder().ok()?;
+    let turned = file.orientation().ok()?; // phones store upright photos sideways
+    let mut img = image::DynamicImage::from_decoder(file).ok()?;
+    img.apply_orientation(turned);
+    let img = img.to_rgb8();
     let reading = detect::read(model, &img).expect("the model failed to run");
     let name = path.strip_prefix(dir).unwrap_or(path).display().to_string().replace('\\', "/");
     let size = [img.width() as f32, img.height() as f32];
@@ -178,7 +190,11 @@ fn check(photos: impl Iterator<Item = Photo>) {
     for p in photos {
         ms.push((p.reading.model_ms, p.reading.rings_ms));
         let why: Vec<_> = p.reading.problem.into_iter().map(String::from).chain(p.reading.holes.iter().take(1).flat_map(|h| h.flags.clone())).collect();
-        let Some((v, flag, _)) = &p.expected else { continue };
+        let Some((v, flag, _)) = &p.expected else {
+            let all: Vec<_> = p.reading.holes.iter().map(|h| h.value.map_or("?".into(), |v| v.to_string())).collect();
+            println!("      {:62} read {:2} holes [{}] | {}", p.name, p.score(), all.join(" "), why.join("; "));
+            continue;
+        };
         let ok = p.reading.holes.first().is_some_and(|h| h.value == Some(*v));
         n += 1;
         right += ok as i32;
@@ -188,19 +204,22 @@ fn check(photos: impl Iterator<Item = Photo>) {
         println!("{} {:62} read {:2} expected {v:2} {:5} | {}", if ok { "ok   " } else { "WRONG" }, p.name, p.score(), if *flag { "flag" } else { "clean" }, why.join("; "));
     }
     ms.sort_by(|a, b| a.0.total_cmp(&b.0));
+    if ms.is_empty() {
+        return println!("no .jpg files found");
+    }
     println!("\n{right}/{n} right, {wrong_clean} wrong without a flag, {missed} flags missed, {needless} needless flags");
     println!("median model time {:.0} ms", ms[ms.len() / 2].0);
 }
 
 fn main() -> eframe::Result {
-    let arg = std::env::args().nth(1);
-    let checking = arg.as_deref() == Some("--check");
-    let dir = PathBuf::from(arg.filter(|_| !checking).unwrap_or(PHOTOS.into()));
+    let mut args = std::env::args().skip(1).peekable();
+    let checking = args.next_if_eq("--check").is_some();
+    let dir = PathBuf::from(args.next().unwrap_or(find("photos", PHOTOS)));
     let (send, incoming) = mpsc::channel();
     std::thread::spawn(move || {
-        let ort = ort::init().build().expect("cannot start ONNX Runtime");
-        let mut model = Session::builder(&ort).unwrap().commit_from_file(MODEL).expect("cannot load model.onnx");
-        let expected = expected();
+        let ort = ort::init_from(find(LIBRARY, &format!("target/onnxruntime/{LIBRARY}"))).expect("no ONNX Runtime library: run ./package.sh first").build().expect("cannot start ONNX Runtime");
+        let mut model = Session::builder(&ort).unwrap().commit_from_file(find("model.onnx", "model.onnx")).expect("cannot load model.onnx");
+        let expected = expected(&dir);
         for f in files(&dir) {
             if let Some(p) = load(&mut model, &dir, &f, &expected) && send.send(p).is_err() {
                 return;

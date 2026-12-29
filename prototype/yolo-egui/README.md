@@ -90,7 +90,9 @@ Picture size and a second, zoomed-in look, measured in Python on the same 32 pho
 | **960 px, one look (used)** | **32** | **0.21 / 0.58 mm** | **39 ms** |
 | 960 px, then zoomed in | 25 | 0.16 / 0.64 mm | 78 ms |
 
-- **640 px with a zoomed look is the fallback** if 960 px is too slow. Zooming in with the 960 px model makes holes bigger than any it was trained on, and it misses them.
+- **If 960 px is too slow on a feed,** try the 640 px model on the zoomed-in part only. The camera stands still, so the first look is needed only now and then, which halves the time. Not tried; train that model with `train.py 640`.
+- **Two looks at 640 px cost as much as one at 960 px,** so for single photos there is nothing to gain.
+- **Zooming in with the 960 px model does not work:** it makes holes bigger than any it was trained on, and it misses them.
 - **Do not label what cannot be seen.** The first drawn cards had black holes on black ink; labelling those teaches the model to invent holes.
 - **Teach it the 9 ring, not just the black disc.** The centre from the disc was 2 to 5 mm off, from the 9 ring 0.2 to 0.6 mm.
 - **Shrink large photos by averaging,** not by skipping pixels.

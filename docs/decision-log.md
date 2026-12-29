@@ -31,13 +31,14 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | v1 starts fresh on the `dev` branch; only documentation is borrowed from the experiments | The one experiment that ran is not therefore the best design |
 | ~~Choose language and stack only after the throwaway test on recorded shots~~ | Replaced on 2026-12-29 by ADR 0002. The recorded test still decides whether the method is good enough |
 | A small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app (2026-12-29) | [ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md) |
+| The app ships for Windows and Linux (2026-12-29) | Asked for by the maintainer. A native Windows build also avoids WSL's display, which crashed once during testing |
 | AGPL-3.0 is acceptable (2026-12-29) | The app is for personal use; Ultralytics YOLO and models trained with it need it |
 | Bring `main` into other branches by merge, not rebase | Keeps history traceable |
 | `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |
 
 ## Open
 
-- **Webcam capture from Rust, a Windows build, and speed on the range laptops.** None has been tried ([ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md)).
+- **Webcam capture from Rust, and speed and graphics on the range laptops.** Neither has been tried ([ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md)).
 - Below what confidence value the operator is asked.
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).

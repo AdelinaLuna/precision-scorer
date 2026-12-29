@@ -40,7 +40,9 @@ Full numbers and limits: [decision log](../decision-log.md#yolo-and-rustegui-tes
 - This settles the language before the recorded test, which the decision log had planned the other way round. If the recordings show the method does not work, revisit this decision.
 - It flags too often: 22 of 32, against a target of about 1 in 8. Using the previous picture should help; not tested.
 - Not suited to finished cards with many torn, touching holes.
-- Not tried: a camera feed, a clean card, Windows, and the range laptops. Some of those are old, so speed and compatibility must be measured early.
+- Not tried: a camera feed, a clean card, and the range laptops themselves.
+- The app ships for Windows and Linux. The prototype was built for both and gave the same 26 of 32 on each.
+- **Old processors need Microsoft's own ONNX Runtime library.** The build that the Rust `ort` library downloads by default needs AVX2 and crashed on every older processor emulated (Pentium T4400 type, Core 2, 2011 Core i). With Microsoft's 1.32.0 library loaded from a file next to the app, a test photo was read correctly on all three. Emulation shows that it runs, not how fast, and the window was not tested on old graphics.
 
 ## Where the prototype is
 

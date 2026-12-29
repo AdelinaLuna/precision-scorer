@@ -32,6 +32,8 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | ~~Choose language and stack only after the throwaway test on recorded shots~~ | Replaced on 2026-12-29 by ADR 0002. The recorded test still decides whether the method is good enough |
 | A small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app (2026-12-29) | [ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md) |
 | The app ships for Windows and Linux (2026-12-29) | Asked for by the maintainer. A native Windows build also avoids WSL's display, which crashed once during testing |
+| The app suggests the target ID it reads on the clean card; the operator confirms it (2026-12-29) | Saves typing. A misread ID would send the operator to the wrong card, so it is never accepted silently ([test](#target-id-reading-test-2026-12-29)) |
+| Series can be exported to a CSV file, one row per shot (2026-12-29) | For keeping and sharing scores outside the app |
 | AGPL-3.0 is acceptable (2026-12-29) | The app is for personal use; Ultralytics YOLO and models trained with it need it |
 | Bring `main` into other branches by merge, not rebase | Keeps history traceable |
 | `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |
@@ -143,6 +145,20 @@ Known to stay hard:
 - **The camera.** 1080p should be enough if the TV fills the picture, because the model works at 960 px. Focus, exposure and flicker are unknown. WSL had no camera, so a live version should run as a normal Windows program; recorded video works anywhere.
 
 **Needed first:** a video of the TV from a fixed camera, starting on a clean card, with 5 to 10 shots and the manual score of each. It also gives the first test of false alarms on a clean card.
+
+## Target ID reading test, 2026-12-29
+
+Question: can the app read the number written on a card? **Mostly, with a small text reader; YOLO only finds where text is.** The ready-made RapidOCR 3.10.1 was tried from Python on 13 sample photos, each in four rotations, without training.
+
+| Photos | Read right |
+|---|---|
+| CRT TV: 33-2, 33-7 | 5 of 5, one with a rolling band |
+| Other TV picture: 74-6, written sideways | 0 of 1 |
+| Cards and edited copies | 4 of 7; missed 2-1, 2-3 and 22-3 |
+
+- Accepting only text of the form number-number, no wrong ID was read. Without that rule, printed ring numbers came through.
+- A few seconds per look on a new laptop, so read it once per card, in the background.
+- Few cards, probably one handwriting on the TV. Not tried from Rust.
 
 ## Flag reasons
 

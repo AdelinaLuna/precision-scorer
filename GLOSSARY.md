@@ -42,3 +42,15 @@ _Avoid_: Accuracy, probability
 **Correction**:
 An **Operator** adding, moving or deleting a **Shot**, always with a comment saying why.
 _Avoid_: Edit, override
+
+**Target ID**:
+The number written by hand on a **Card**, such as "33-2". It tells the **Operator** which **Card** to check in person.
+_Avoid_: Card number, label
+
+**Flag**:
+A sign that a **Shot** should be checked on the **Card** itself, always with a reason. A needless flag is better than a missed one.
+_Avoid_: Warning, error
+
+**Inner ten**:
+A **Shot** that touches the innermost ring. It counts as 10 and is marked "X".
+_Avoid_: Bullseye (that is the place on the **Card**)

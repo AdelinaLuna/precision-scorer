@@ -119,7 +119,9 @@ A 2.4M-parameter YOLO26n, trained only on 6,000 drawn cards, tested on the 32 on
 - **Drawn cards are enough to start.** No labelled photos were needed.
 - **Too many flags:** 22 of 32, mostly for a possible second hole. Comparing with the previous picture should remove most of them.
 - **Not for finished cards** with many torn, touching holes: several are missed.
-- **Speed:** about 0.08 s per photo on a new laptop's processor. The range laptop is not measured.
+- **Speed:** 0.08 to 0.4 s per photo on a new laptop's processor, depending on what else was running. The range laptop is not measured. If it is too slow, a 640 px model with a second, zoomed-in look was as accurate, at about half the cost per look.
+- **Marks on the board or card look like holes.** On a made-up video of edited TV photos, a pale mark at the lower edge was read as a 3 in every frame, and in 4 of 9 as the surest hole. The clean-card step below is therefore needed, not optional.
+- **Linux builds** only start on systems as new as the one they were built on, so build on the oldest version the app must run on.
 - **Limits:** few cards, mostly edited photos, and the set-up was chosen on these same photos. Real shot-by-shot recordings, starting from a clean card, are the next test.
 
 ## Camera feed plan, 2026-12-29
@@ -149,3 +151,8 @@ Known to stay hard:
 | Near a ring line | Perto da linha de um anel |
 | Overlapping hole | Furos sobrepostos |
 | Poor picture | Imagem ruim |
+| Possible second hole | Possível segundo furo |
+| Not sure this is a hole | Não é certo que seja um furo |
+| Change at an existing hole | Mudança em um furo existente |
+
+The last three were added on 2026-12-29. A native speaker has not checked them yet.

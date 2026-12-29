@@ -34,6 +34,8 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | The app ships for Windows and Linux (2026-12-29) | Asked for by the maintainer. A native Windows build also avoids WSL's display, which crashed once during testing |
 | The app suggests the target ID it reads on the clean card; the operator confirms it (2026-12-29) | Saves typing. A misread ID would send the operator to the wrong card, so it is never accepted silently ([test](#target-id-reading-test-2026-12-29)) |
 | Series can be exported to a CSV file, one row per shot (2026-12-29) | For keeping and sharing scores outside the app |
+| The screen is separate from the scoring (2026-12-29) | The look and flow of the app are not designed yet and must be cheap to change. The core knows nothing about the screen: the screen shows the state it is given and sends operator actions back. Colours, sizes and texts each live in one place |
+| The app does not read HEVC video; it says so and shows how to convert (2026-12-29) | Decoding it would need extra software. The maintainer converts such files |
 | AGPL-3.0 is acceptable (2026-12-29) | The app is for personal use; Ultralytics YOLO and models trained with it need it |
 | Bring `main` into other branches by merge, not rebase | Keeps history traceable |
 | `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |

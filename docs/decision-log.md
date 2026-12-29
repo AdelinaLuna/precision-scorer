@@ -27,17 +27,18 @@ What was decided and why, for later arguing. Scope is tracked in [issue #1](http
 | Decision | Why |
 |---|---|
 | Webcam on the TV first | [ADR 0001](adr/0001-webcam-on-tv-first.md) |
-| Test with a throwaway script on 50+ manually scored shots before building the app | Cheapest way to prove the approach wrong |
+| Test on 50+ manually scored shots before any accuracy claim or use at the range | Cheapest way to prove the approach wrong. Until 2026-12-29 this was also required before building; the YOLO prototype was judged enough to start ([spec](https://github.com/AdelinaLuna/precision-scorer/issues/3)) |
 | v1 starts fresh on the `dev` branch; only documentation is borrowed from the experiments | The one experiment that ran is not therefore the best design |
-| Choose language and stack only after the throwaway test, written in Python without committing the app to it | The test shows what the vision part needs |
-| Preferred direction since 2026-12-29: a small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app | It found the hole in all 32 one-shot photos and never gave a wrong score without a flag ([test](#yolo-and-rustegui-test-2026-12-29)). To be confirmed on a real recorded series |
+| ~~Choose language and stack only after the throwaway test on recorded shots~~ | Replaced on 2026-12-29 by ADR 0002. The recorded test still decides whether the method is good enough |
+| A small YOLO model finds the hole, plain geometry scores it, in a Rust/egui app (2026-12-29) | [ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md) |
+| The app ships for Windows and Linux (2026-12-29) | Asked for by the maintainer. A native Windows build also avoids WSL's display, which crashed once during testing |
 | AGPL-3.0 is acceptable (2026-12-29) | The app is for personal use; Ultralytics YOLO and models trained with it need it |
 | Bring `main` into other branches by merge, not rebase | Keeps history traceable |
 | `AGENTS.md` is the main agent file; `CLAUDE.md` and `GEMINI.md` point to it | One source for all agents |
 
 ## Open
 
-- **Language and stack.** Rust/egui with YOLO is preferred, but tried on photos only. Still open: webcam capture from Rust, a Windows build, and speed on the range laptop. The research had suggested Python, OpenCV and PySide6; see [candidate options](research/live-target-scoring/candidate-options.md).
+- **Webcam capture from Rust, and speed and graphics on the range laptops.** Neither has been tried ([ADR 0002](adr/0002-yolo-finds-the-hole-in-a-rust-egui-app.md)).
 - Below what confidence value the operator is asked.
 - Model, processor, RAM and operating system of the range laptop.
 - Line-touching shots, inner tens and shared holes as judged at the range ([questionnaire](questionnaires/range-setup-en.md)).
@@ -103,7 +104,7 @@ From the range, same day: the handwritten number on a card is its target ID. Tod
 
 ## YOLO and Rust/egui test, 2026-12-29
 
-Question: is YOLO viable for finding the hole, and can a Rust/egui app run it? **Yes to both, for one shot at a time.** Code, model and full results: branch `prototype/yolo-egui` (`prototype/yolo-egui/`).
+Question: is YOLO viable for finding the hole, and can a Rust/egui app run it? **Yes to both, for one shot at a time.** Code, model and full results: branch [`prototype/yolo-egui`](https://github.com/AdelinaLuna/precision-scorer/tree/prototype/yolo-egui/prototype/yolo-egui).
 
 A 2.4M-parameter YOLO26n, trained only on 6,000 drawn cards, tested on the 32 one-shot photos:
 
